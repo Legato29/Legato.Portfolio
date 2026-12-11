@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 金門三天兩夜．古寧頭慢旅繪本</title>
+  <!-- 載入 Google Fonts「Huninn (粉圓體)」 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet" />
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* =========================================================
+       日系繪本風色彩變數與全域樣式（嚴格平塗、無漸層、3px 墨灰粗線）
+       ========================================================= */
+    :root {
+      --bg-washi: #FFFCF6;      /* 和紙白 */
+      --ink-gray: #3E3A39;      /* 墨灰 */
+      --coral-pink: #F2A497;    /* 珊瑚粉 */
+      --yamabuki: #F6D27A;      /* 山吹黃 */
+      --mizu-blue: #A8D3E6;     /* 水色 */
+      --wakatake: #B9DAA5;      /* 若竹綠 */
+      --card-white: #FFFFFF;    /* 純白卡片底 */
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Huninn', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-washi);
+      color: var(--ink-gray);
+    }
+
+    body {
+      background-color: var(--bg-washi);
+      color: var(--ink-gray);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      /* 和紙微質感點狀底紋（純平塗色點，無漸層） */
+      background-image: radial-gradient(#E8E0D0 1.2px, transparent 1.2px);
+      background-size: 20px 20px;
+    }
+
+    /* 繪本風粗線框與硬邊陰影元件 */
+    .ehon-box {
+      background-color: var(--card-white);
+      border: 3px solid var(--ink-gray);
+      border-radius: 22px;
+      box-shadow: 4px 4px 0px var(--ink-gray);
+    }
+
+    .ehon-box-washi {
+      background-color: var(--bg-washi);
+      border: 3px solid var(--ink-gray);
+      border-radius: 22px;
+      box-shadow: 4px 4px 0px var(--ink-gray);
+    }
+
+    .ehon-pill {
+      border: 3px solid var(--ink-gray);
+      border-radius: 9999px;
+      box-shadow: 2px 2px 0px var(--ink-gray);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .ehon-pill:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0px 0px 0px var(--ink-gray);
+    }
+
+    .ehon-btn {
+      border: 3px solid var(--ink-gray);
+      border-radius: 16px;
+      box-shadow: 3px 3px 0px var(--ink-gray);
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease;
+    }
+
+    .ehon-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 0px 0px 0px var(--ink-gray);
+    }
+
+    /* 航班登機證左右缺口設計 */
+    .ticket-notch-left,
+    .ticket-notch-right {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      background-color: var(--bg-washi);
+      border: 3px solid var(--ink-gray);
+      border-radius: 50%;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+    }
+    .ticket-notch-left {
+      left: -13px;
+    }
+    .ticket-notch-right {
+      right: -13px;
+    }
+
+    /* 動畫關鍵影格 */
+    @keyframes floatGentle {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    @keyframes swayGentle {
+      0%, 100% {
+        transform: rotate(-2deg);
+      }
+      50% {
+        transform: rotate(2.5deg);
+      }
+    }
+
+    @keyframes popBounce {
+      0% {
+        opacity: 0;
+        transform: scale(0.95) translateY(10px);
+      }
+      60% {
+        opacity: 1;
+        transform: scale(1.015) translateY(-2px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    @keyframes tabJump {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.08) translateY(-3px); }
+      75% { transform: scale(0.97) translateY(1px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+
+    .anim-float {
+      animation: floatGentle 3.6s ease-in-out infinite;
+    }
+
+    .anim-sway {
+      transform-origin: center bottom;
+      animation: swayGentle 4.2s ease-in-out infinite;
+    }
+
+    .anim-pop {
+      animation: popBounce 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .anim-tab-jump {
+      animation: tabJump 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* 減少動態效果支援：系統設定 OR 手動切換 class */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    body.reduce-motion *,
+    body.reduce-motion *::before,
+    body.reduce-motion *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+
+    /* 區塊錨點捲動留白（避開頂端固定選單） */
+    section[id] {
+      scroll-margin-top: 76px;
+    }
+
+    /* 自訂捲軸 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-washi);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--ink-gray);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#F6D27A] selection:text-[#3E3A39]">
+
+  <!-- =========================================================
+       1. 頂端固定導覽選單 (Sticky Top Navigation Bar)
+       ========================================================= -->
+  <header class="sticky top-0 z-50 bg-[#FFFCF6] border-b-[3px] border-[#3E3A39] px-3 py-2.5">
+    <div class="max-w-[640px] mx-auto flex items-center justify-between gap-1.5">
+      <!-- 迷你手繪風獅爺徽章 -->
+      <a href="#top" class="flex items-center gap-1.5 shrink-0 group" aria-label="回到頂端">
+        <span class="w-8 h-8 rounded-full bg-[#F6D27A] border-[2.5px] border-[#3E3A39] flex items-center justify-center">
+          <svg width="20" height="20" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="17" r="10" fill="#F2A497" stroke="#3E3A39" stroke-width="2.5"/>
+            <circle cx="12.5" cy="15" r="2.2" fill="#FFFFFF" stroke="#3E3A39" stroke-width="2"/>
+            <circle cx="19.5" cy="15" r="2.2" fill="#FFFFFF" stroke="#3E3A39" stroke-width="2"/>
+            <path d="M11 21C13 23 19 23 21 21" stroke="#3E3A39" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M16 4L18 8H14L16 4Z" fill="#F6D27A" stroke="#3E3A39" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="text-sm font-bold tracking-tight hidden sm:inline">金門繪本旅</span>
+      </a>
+
+      <!-- 快速跳轉導覽膠囊 -->
+      <nav class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar py-0.5" aria-label="頁面區塊導覽">
+        <a href="#flights" class="ehon-pill bg-[#A8D3E6] px-2.5 py-1 text-xs sm:text-sm font-bold whitespace-nowrap hover:bg-[#F6D27A]">航班</a>
+        <a href="#itinerary" class="ehon-pill bg-[#F6D27A] px-2.5 py-1 text-xs sm:text-sm font-bold whitespace-nowrap hover:bg-[#F2A497]">行程</a>
+        <a href="#checklist" class="ehon-pill bg-[#B9DAA5] px-2.5 py-1 text-xs sm:text-sm font-bold whitespace-nowrap hover:bg-[#F6D27A]">待辦</a>
+        <a href="#souvenirs" class="ehon-pill bg-[#F2A497] px-2.5 py-1 text-xs sm:text-sm font-bold whitespace-nowrap hover:bg-[#F6D27A]">伴手禮</a>
+        <a href="#stay" class="ehon-pill bg-[#FFFFFF] px-2.5 py-1 text-xs sm:text-sm font-bold whitespace-nowrap hover:bg-[#A8D3E6]">住宿</a>
+      </nav>
+
+      <!-- 手動切換減少動態效果按鈕 -->
+      <button id="motionToggleBtn" type="button" onclick="toggleReduceMotion()"
+        title="切換動畫效果（支援減少動態設定）"
+        class="shrink-0 w-8 h-8 rounded-full bg-[#FFFFFF] border-[2.5px] border-[#3E3A39] flex items-center justify-center text-xs font-bold shadow-[2px_2px_0px_#3E3A39] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
+        aria-pressed="false" aria-label="切換動態效果">
+        ✨
+      </button>
+    </div>
+  </header>
+
+  <!-- 主內容容器（Mobile-First 640px 繪本版面） -->
+  <main id="top" class="max-w-[640px] mx-auto px-4 pt-5 pb-16 space-y-8">
+
+    <!-- =========================================================
+         2. 首頁繪本插圖 + 標題 + 即時出發倒數
+         ========================================================= -->
+    <section class="ehon-box bg-[#FFFFFF] p-5 sm:p-6 relative overflow-hidden">
+      <!-- 頂部小標籤列 -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span class="inline-flex items-center gap-1.5 bg-[#B9DAA5] border-[2.5px] border-[#3E3A39] rounded-full px-3 py-1 text-xs font-bold">
+          <span>📍</span> 全程據點：金門古寧頭
+        </span>
+        <span class="inline-flex items-center gap-1 bg-[#F6D27A] border-[2.5px] border-[#3E3A39] rounded-full px-3 py-1 text-xs font-bold">
+          <span>🗓️</span> 2027 元旦連假
+        </span>
+      </div>
+
+      <!-- 主標題與副標題 -->
+      <div class="text-center space-y-1.5 mb-4">
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-wide leading-snug text-[#3E3A39]">
+          2027 金門三天兩夜．<br class="sm:hidden" />古寧頭慢旅繪本
+        </h1>
+        <p class="text-sm sm:text-base font-bold text-[#3E3A39]/85">
+          2027/01/01 (五) – 01/03 (日) ｜ 戰地史蹟・手作金工・坑道立槳
+        </p>
+      </div>
+
+      <!-- 手繪日系繪本主插圖：披風風獅爺 + 螺旋槳小飛機 + 閩南燕尾古厝 + 海洋波浪 -->
+      <div class="bg-[#A8D3E6] border-[3px] border-[#3E3A39] rounded-[20px] p-3 sm:p-4 mb-5 relative overflow-hidden">
+        <svg viewBox="0 0 520 235" class="w-full h-auto block" role="img" aria-label="金門風獅爺與閩南燕尾古厝、螺旋槳飛機日系繪本插圖">
+          <!-- 太陽與雲朵 -->
+          <g class="anim-float">
+            <circle cx="72" cy="48" r="22" fill="#F6D27A" stroke="#3E3A39" stroke-width="3"/>
+            <line x1="72" y1="16" x2="72" y2="21" stroke="#3E3A39" stroke-width="3" stroke-linecap="round"/>
+            <line x1="72" y1="75" x2="72" y2="80" stroke="#3E3A39" stroke-width="3" stroke-linecap="round"/>
+            <line x1="40" y1="48" x2="45" y2="48" stroke="#3E3A39" stroke-width="3" stroke-linecap="round"/>
+            <line x1="99" y1="48" x2="104" y2="48" stroke="#3E3A39" stroke-width="3" stroke-linecap="round"/>
+          </g>
+
+          <!-- 繪本蓬鬆雲朵 1 -->
+          <path d="M135 54 C135 44, 148 38, 157 44 C163 34, 180 35, 185 45 C195 44, 203 52, 199 61 C197 65, 192 66, 187 66 L142 66 C135 66, 132 60, 135 54 Z"
+                fill="#FFFCF6" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
+
+          <!-- 繪本蓬鬆雲朵 2 -->
+          <path d="M415 44 C415 36, 426 31, 434 36 C439 28, 453 29, 457 37 C465 36, 472 43, 469 50 C467 53, 463 54, 459 54 L421 54 C415 54, 413 49, 415 44 Z"
+                fill="#FFFCF6" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
+
+          <!-- 可愛螺旋槳小飛機（航向金門） -->
+          <g class="anim-float" transform="translate(275, 24)">
+            <!-- 虛線航跡 -->
+            <path d="M-48 26 Q-25 32 -6 24" fill="none" stroke="#FFFCF6" stroke-width="3" stroke-dasharray="5 6" stroke-linecap="round"/>
+            <!-- 機尾 -->
+            <path d="M8 22 L2 10 L16 16 Z" fill="#F2A497" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
+            <!-- 機身 -->
+            <rect x="8" y="14" width="54" height="20" rx="10" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3"/>
+            <!-- 機身彩繪條紋 -->
+            <rect x="14" y="22" width="42" height="5" fill="#F6D27A"/>
+            <!-- 機窗 -->
+            <circle cx="30" cy="20" r="3" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2"/>
+            <circle cx="41" cy="20" r="3" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2"/>
+            <circle cx="52" cy="20" r="3" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2"/>
+            <!-- 機翼 -->
+            <path d="M26 26 L18 39 L38 39 L42 26 Z" fill="#F2A497" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
+            <!-- 螺旋槳 -->
+            <rect x="62" y="19" width="5" height="10" rx="2" fill="#3E3A39"/>
+            <line x1="65" y1="8" x2="65" y2="40" stroke="#3E3A39" stroke-width="3" stroke-linecap="round"/>
+          </g>
+
+          <!-- 遠方綠色小山丘與高粱田 -->
+          <path d="M0 175 Q95 132 195 172 Q310 135 430 170 Q480 155 520 168 L520 205 L0 205 Z"
+                fill="#B9DAA5" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
+
+          <!-- 閩南燕尾古厝（左側） -->
+          <g transform="translate(46, 102)">
+            <!-- 古厝紅磚主體 -->
+            <rect x="18" y="34" width="114" height="54" rx="4" fill="#F2A497" stroke="#3E3A39" stroke-width="3"/>
+            <!-- 白色石基牆面 -->
+            <rect x="18" y="64" width="114" height="24" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3"/>
+            <!-- 大門與窗戶 -->
+            <rect x="63" y="50" width="24" height="38" rx="2" fill="#F6D27A" stroke="#3E3A39" stroke-width="3"/>
+            <rect x="31" y="46" width="16" height="16" rx="2" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.5"/>
+            <rect x="103" y="46" width="16" height="16" rx="2" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.5"/>
+            <!-- 經典雙燕尾屋脊 -->
+            <path d="M2 22 C18 32, 34 32, 48 28 L102 28 C116 32, 132 32, 148 22 C136 38, 122 42, 108 42 L42 42 C28 42, 14 38, 2 22 Z"
+                  fill="#3E3A39" stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round"/>
+            <!-- 屋脊紅瓦裝飾 -->
+            <path d="M24 34 L126 34" stroke="#F2A497" stroke-width="3" stroke-linecap="round"/>
+          </g>
+
+          <!-- 主角：可愛手繪金門風獅爺（戴披風與小皇冠，右側） -->
+          <g class="anim-sway" transform="translate(290, 74)">
+            <!-- 飄揚的珊瑚粉披風 -->
+            <path d="M52 58 Q18 68 8 92 Q34 96 58 86 Z" fill="#F2A497" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
+            <!-- 風獅爺身體 -->
+            <rect x="52" y="56" width="56" height="56" rx="22" fill="#F6D27A" stroke="#3E3A39" stroke-width="3"/>
+            <!-- 胸前可愛鈴鐺與彩帶 -->
+            <path d="M56 64 Q80 76 104 64" fill="none" stroke="#F2A497" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="80" cy="73" r="7" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5"/>
+            <circle cx="80" cy="73" r="2" fill="#3E3A39"/>
+            <!-- 獅子小腳掌 -->
+            <rect x="56" y="102" width="18" height="14" rx="7" fill="#F6D27A" stroke="#3E3A39" stroke-width="3"/>
+            <rect x="86" y="102" width="18" height="14" rx="7" fill="#F6D27A" stroke="#3E3A39" stroke-width="3"/>
+            <!-- 捲捲鬃毛外圈 -->
+            <circle cx="50" cy="36" r="10" fill="#B9DAA5" stroke="#3E3A39" stroke-width="3"/>
+            <circle cx="110" cy="36" r="10" fill="#B9DAA5" stroke="#3E3A39" stroke-width="3"/>
+            <circle cx="56" cy="18" r="10" fill="#B9DAA5" stroke="#3E3A39" stroke-width="3"/>
+            <circle cx="104" cy="18" r="10" fill="#B9DAA5" stroke="#3E3A39" stroke-width="3"/>
+            <circle cx="80" cy="12" r="11" fill="#B9DAA5" stroke="#3E3A39" stroke-width="3"/>
+            <!-- 風獅爺大頭 -->
+            <rect x="52" y="16" width="56" height="46" rx="22" fill="#F6D27A" stroke="#3E3A39" stroke-width="3"/>
+            <!-- 頭頂王字小印記 -->
+            <path d="M75 21 H85 M76 25 H84 M75 29 H85 M80 21 V29" stroke="#3E3A39" stroke-width="2" stroke-linecap="round"/>
+            <!-- 圓滾滾大眼睛 -->
+            <circle cx="67" cy="36" r="6.5" fill="#FFFFFF" stroke="#3E3A39" stroke-width="2.5"/>
+            <circle cx="68.5" cy="36" r="3" fill="#3E3A39"/>
+            <circle cx="93" cy="36" r="6.5" fill="#FFFFFF" stroke="#3E3A39" stroke-width="2.5"/>
+            <circle cx="91.5" cy="36" r="3" fill="#3E3A39"/>
+            <!-- 紅潤腮紅 -->
+            <ellipse cx="59" cy="44" rx="4.5" ry="2.8" fill="#F2A497"/>
+            <ellipse cx="101" cy="44" rx="4.5" ry="2.8" fill="#F2A497"/>
+            <!-- 可愛大鼻子與微笑嘴巴 -->
+            <ellipse cx="80" cy="42" rx="6" ry="4" fill="#F2A497" stroke="#3E3A39" stroke-width="2.5"/>
+            <path d="M68 50 Q80 57 92 50" fill="none" stroke="#3E3A39" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- 舉起小手打招呼 -->
+            <circle cx="113" cy="64" r="9" fill="#F6D27A" stroke="#3E3A39" stroke-width="3"/>
+          </g>
+
+          <!-- 前景海洋與和紙白浪花 -->
+          <path d="M0 194 Q32 184 64 194 T128 194 T192 194 T256 194 T320 194 T384 194 T448 194 T520 194 L520 235 L0 235 Z"
+                fill="#FFFCF6" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M35 212 Q60 205 85 212 M180 215 Q210 207 240 215 M350 211 Q380 204 410 211"
+                fill="none" stroke="#A8D3E6" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <!-- 出發倒數計時器 -->
+      <div class="bg-[#FFFCF6] border-[3px] border-[#3E3A39] rounded-[18px] p-3.5">
+        <div class="flex items-center justify-between mb-2.5">
+          <span class="text-xs sm:text-sm font-bold flex items-center gap-1.5">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#F2A497] border border-[#3E3A39]"></span>
+            <span id="countdownLabel">距離松山起飛 (2027/01/01 06:40) 還有</span>
+          </span>
+          <span class="text-xs font-bold bg-[#F6D27A] border-2 border-[#3E3A39] rounded-full px-2 py-0.5">倒數中</span>
+        </div>
+
+        <div class="grid grid-cols-4 gap-2 sm:gap-3 text-center">
+          <div class="bg-[#F2A497] border-[3px] border-[#3E3A39] rounded-[14px] py-2 px-1 shadow-[2px_2px_0px_#3E3A39]">
+            <div id="cd-days" class="text-xl sm:text-2xl font-bold leading-none">--</div>
+            <div class="text-xs font-bold mt-1">天</div>
+          </div>
+          <div class="bg-[#F6D27A] border-[3px] border-[#3E3A39] rounded-[14px] py-2 px-1 shadow-[2px_2px_0px_#3E3A39]">
+            <div id="cd-hours" class="text-xl sm:text-2xl font-bold leading-none">--</div>
+            <div class="text-xs font-bold mt-1">時</div>
+          </div>
+          <div class="bg-[#A8D3E6] border-[3px] border-[#3E3A39] rounded-[14px] py-2 px-1 shadow-[2px_2px_0px_#3E3A39]">
+            <div id="cd-mins" class="text-xl sm:text-2xl font-bold leading-none">--</div>
+            <div class="text-xs font-bold mt-1">分</div>
+          </div>
+          <div class="bg-[#B9DAA5] border-[3px] border-[#3E3A39] rounded-[14px] py-2 px-1 shadow-[2px_2px_0px_#3E3A39]">
+            <div id="cd-secs" class="text-xl sm:text-2xl font-bold leading-none">--</div>
+            <div class="text-xs font-bold mt-1">秒</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. 航班登機證卡片 (Flight Boarding Pass Cards)
+         ========================================================= -->
+    <section id="flights" class="space-y-3.5">
+      <div class="flex items-center justify-between px-1">
+        <h2 class="text-xl font-bold flex items-center gap-2">
+          <span class="w-8 h-8 rounded-xl bg-[#A8D3E6] border-[3px] border-[#3E3A39] flex items-center justify-center text-base shadow-[2px_2px_0px_#3E3A39]">✈️</span>
+          航班資訊登機證
+        </h2>
+        <span class="text-xs font-bold bg-[#FFFFFF] border-2 border-[#3E3A39] rounded-full px-2.5 py-0.5">早去午回</span>
+      </div>
+
+      <div class="grid grid-cols-1 gap-3.5">
+        <!-- 去程卡片 -->
+        <article class="ehon-box bg-[#FFFFFF] relative overflow-hidden">
+          <div class="ticket-notch-left" aria-hidden="true"></div>
+          <div class="ticket-notch-right" aria-hidden="true"></div>
+
+          <div class="bg-[#A8D3E6] border-b-[3px] border-[#3E3A39] px-5 py-2 flex items-center justify-between">
+            <span class="text-xs sm:text-sm font-bold">🛫 去程 OUTBOUND</span>
+            <span class="text-xs sm:text-sm font-bold bg-[#FFFCF6] border-2 border-[#3E3A39] rounded-full px-2.5 py-0.5">2027/01/01 (五)</span>
+          </div>
+
+          <div class="px-6 py-4 flex items-center justify-between gap-2">
+            <div class="text-left">
+              <div class="text-2xl sm:text-3xl font-bold tracking-tight">TSA</div>
+              <div class="text-xs sm:text-sm font-bold">台北松山機場</div>
+              <div class="inline-block mt-1.5 bg-[#F6D27A] border-2 border-[#3E3A39] rounded-lg px-2 py-0.5 text-sm font-bold">06:40 起飛</div>
+            </div>
+
+            <!-- 手繪飛行虛線插圖 -->
+            <div class="flex-1 flex flex-col items-center px-2">
+              <span class="text-[11px] font-bold mb-1">約 65 分鐘</span>
+              <div class="w-full flex items-center gap-1">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#3E3A39]"></span>
+                <div class="flex-1 border-t-[3px] border-dashed border-[#3E3A39]"></div>
+                <svg width="26" height="26" viewBox="0 0 28 28" fill="none" class="shrink-0">
+                  <path d="M4 15L12 13L18 5L21 6L17 13L24 12L26 9L27 10L25 14L27 18L26 19L24 16L17 15L21 22L18 23L12 15L4 17Z" fill="#F2A497" stroke="#3E3A39" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+                <div class="flex-1 border-t-[3px] border-dashed border-[#3E3A39]"></div>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#F2A497] border-2 border-[#3E3A39]"></span>
+              </div>
+              <span class="text-[11px] font-bold mt-1 text-[#3E3A39]/80">抵達先往古寧頭放行李</span>
+            </div>
+
+            <div class="text-right">
+              <div class="text-2xl sm:text-3xl font-bold tracking-tight">KNH</div>
+              <div class="text-xs sm:text-sm font-bold">金門尚義機場</div>
+              <div class="inline-block mt-1.5 bg-[#B9DAA5] border-2 border-[#3E3A39] rounded-lg px-2 py-0.5 text-sm font-bold">約 07:45 抵達</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 回程卡片 -->
+        <article class="ehon-box bg-[#FFFFFF] relative overflow-hidden">
+          <div class="ticket-notch-left" aria-hidden="true"></div>
+          <div class="ticket-notch-right" aria-hidden="true"></div>
+
+          <div class="bg-[#F2A497] border-b-[3px] border-[#3E3A39] px-5 py-2 flex items-center justify-between">
+            <span class="text-xs sm:text-sm font-bold">🛬 回程 RETURN</span>
+            <span class="text-xs sm:text-sm font-bold bg-[#FFFCF6] border-2 border-[#3E3A39] rounded-full px-2.5 py-0.5">2027/01/03 (日)</span>
+          </div>
+
+          <div class="px-6 py-4 flex items-center justify-between gap-2">
+            <div class="text-left">
+              <div class="text-2xl sm:text-3xl font-bold tracking-tight">KNH</div>
+              <div class="text-xs sm:text-sm font-bold">金門尚義機場</div>
+              <div class="inline-block mt-1.5 bg-[#F6D27A] border-2 border-[#3E3A39] rounded-lg px-2 py-0.5 text-sm font-bold">13:20 起飛</div>
+            </div>
+
+            <div class="flex-1 flex flex-col items-center px-2">
+              <span class="text-[11px] font-bold mb-1">11:50 前報到</span>
+              <div class="w-full flex items-center gap-1">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#3E3A39]"></span>
+                <div class="flex-1 border-t-[3px] border-dashed border-[#3E3A39]"></div>
+                <svg width="26" height="26" viewBox="0 0 28 28" fill="none" class="shrink-0">
+                  <path d="M4 15L12 13L18 5L21 6L17 13L24 12L26 9L27 10L25 14L27 18L26 19L24 16L17 15L21 22L18 23L12 15L4 17Z" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+                <div class="flex-1 border-t-[3px] border-dashed border-[#3E3A39]"></div>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#A8D3E6] border-2 border-[#3E3A39]"></span>
+              </div>
+              <span class="text-[11px] font-bold mt-1 text-[#3E3A39]/80">領取配送伴手禮・免稅店</span>
+            </div>
+
+            <div class="text-right">
+              <div class="text-2xl sm:text-3xl font-bold tracking-tight">TSA</div>
+              <div class="text-xs sm:text-sm font-bold">台北松山機場</div>
+              <div class="inline-block mt-1.5 bg-[#B9DAA5] border-2 border-[#3E3A39] rounded-lg px-2 py-0.5 text-sm font-bold">約 14:25 抵達</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. 每日行程時間軸 (Daily Itinerary + Day Switcher)
+         ========================================================= -->
+    <section id="itinerary" class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+        <h2 class="text-xl font-bold flex items-center gap-2">
+          <span class="w-8 h-8 rounded-xl bg-[#F6D27A] border-[3px] border-[#3E3A39] flex items-center justify-center text-base shadow-[2px_2px_0px_#3E3A39]">🗺️</span>
+          每日慢旅時間軸
+        </h2>
+
+        <!-- 只看必去篩選按鈕 -->
+        <button id="mustVisitFilterBtn" type="button" onclick="toggleMustVisitFilter()"
+          class="ehon-pill bg-[#FFFFFF] px-3 py-1.5 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+          aria-pressed="false">
+          <span id="mustVisitIcon">⭐</span>
+          <span>只看必去</span>
+        </button>
+      </div>
+
+      <!-- 日期分段切換列 (Segmented Pill Tabs) -->
+      <div class="grid grid-cols-3 gap-2 bg-[#FFFFFF] border-[3px] border-[#3E3A39] rounded-[20px] p-1.5 shadow-[4px_4px_0px_#3E3A39]" role="tablist" aria-label="選擇行程日期">
+        <button id="tab-day1" type="button" role="tab" aria-selected="true" onclick="selectDay(1)"
+          class="day-tab py-2.5 px-2 rounded-[14px] text-xs sm:text-sm font-bold border-[2.5px] border-[#3E3A39] bg-[#F6D27A] shadow-[2px_2px_0px_#3E3A39] cursor-pointer">
+          <div>Day 1</div>
+          <div class="text-[11px] opacity-85">1/1 (五)</div>
+        </button>
+        <button id="tab-day2" type="button" role="tab" aria-selected="false" onclick="selectDay(2)"
+          class="day-tab py-2.5 px-2 rounded-[14px] text-xs sm:text-sm font-bold border-[2.5px] border-transparent bg-transparent cursor-pointer hover:bg-[#FFFCF6]">
+          <div>Day 2</div>
+          <div class="text-[11px] opacity-85">1/2 (六)</div>
+        </button>
+        <button id="tab-day3" type="button" role="tab" aria-selected="false" onclick="selectDay(3)"
+          class="day-tab py-2.5 px-2 rounded-[14px] text-xs sm:text-sm font-bold border-[2.5px] border-transparent bg-transparent cursor-pointer hover:bg-[#FFFCF6]">
+          <div>Day 3</div>
+          <div class="text-[11px] opacity-85">1/3 (日)</div>
+        </button>
+      </div>
+
+      <!-- 當日主題橫幅 + 專屬主題手繪小插圖 -->
+      <div id="dayBanner" class="ehon-box bg-[#B9DAA5] p-4 flex items-center justify-between gap-3">
+        <div>
+          <span id="dayThemeTag" class="inline-block bg-[#FFFCF6] border-2 border-[#3E3A39] rounded-full px-2.5 py-0.5 text-xs font-bold mb-1">
+            古寧頭戰史 × 金工酒廠 × 湖下夕陽
+          </span>
+          <h3 id="daySummaryTitle" class="text-base sm:text-lg font-bold leading-snug">
+            Day 1：早班抵金快閃古寧頭、鍛造砲彈鋼刀
+          </h3>
+          <p id="dayStatsText" class="text-xs font-bold mt-1 text-[#3E3A39]/85">
+            共 7 個站點 ｜ 預估體驗/餐飲 $850
+          </p>
+        </div>
+        <!-- 動態切換當日手繪小插圖 -->
+        <div id="dayIllustration" class="shrink-0 w-16 h-16 bg-[#FFFCF6] border-[3px] border-[#3E3A39] rounded-2xl flex items-center justify-center p-1.5 anim-float">
+          <!-- 由 JS 依日期填入專屬 SVG -->
+        </div>
+      </div>
+
+      <!-- 垂直時間軸容器 -->
+      <div id="timelineContainer" class="relative pl-6 sm:pl-7 space-y-4">
+        <!-- 左側垂直繪本虛線/實線軸 -->
+        <div class="absolute left-[11px] sm:left-[13px] top-3 bottom-3 w-[3px] bg-[#3E3A39] rounded-full" aria-hidden="true"></div>
+        <!-- 行程卡片由 JS 動態渲染 -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. 可打勾的行前待辦與預約清單 (Interactive Checklist)
+         ========================================================= -->
+    <section id="checklist" class="ehon-box bg-[#FFFFFF] p-5 space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-xl font-bold flex items-center gap-2">
+          <span class="w-8 h-8 rounded-xl bg-[#B9DAA5] border-[3px] border-[#3E3A39] flex items-center justify-center text-base shadow-[2px_2px_0px_#3E3A39]">✅</span>
+          行前預約與待辦清單
+        </h2>
+        <span id="todoProgressBadge" class="bg-[#F6D27A] border-[2.5px] border-[#3E3A39] rounded-full px-3 py-0.5 text-xs font-bold">
+          0 / 8 完成
+        </span>
+      </div>
+
+      <!-- 繪本風進度條 -->
+      <div class="w-full h-4 bg-[#FFFCF6] border-[3px] border-[#3E3A39] rounded-full overflow-hidden p-0.5">
+        <div id="todoProgressBar" class="h-full bg-[#B9DAA5] rounded-full transition-all duration-300" style="width: 0%;"></div>
+      </div>
+
+      <!-- 新增自訂待辦輸入列 -->
+      <form onsubmit="addCustomTodo(event)" class="flex gap-2">
+        <input id="newTodoInput" type="text" placeholder="新增其他待辦或行李備忘..."
+          class="flex-1 bg-[#FFFCF6] border-[3px] border-[#3E3A39] rounded-2xl px-3.5 py-2 text-sm font-bold placeholder:text-[#3E3A39]/45 focus:outline-none focus:bg-[#F6D27A]/25" />
+        <button type="submit" class="ehon-btn bg-[#F6D27A] px-4 py-2 text-sm font-bold shrink-0 cursor-pointer">
+          ＋新增
+        </button>
+      </form>
+
+      <!-- 待辦項目列表 -->
+      <ul id="todoList" class="space-y-2.5">
+        <!-- 由 JS 渲染與 localStorage 同步 -->
+      </ul>
+    </section>
+
+    <!-- =========================================================
+         6. 同事伴手禮採買清單與預算計算機 (Souvenir Calculator)
+         ========================================================= -->
+    <section id="souvenirs" class="ehon-box bg-[#FFFFFF] p-5 space-y-4">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h2 class="text-xl font-bold flex items-center gap-2">
+            <span class="w-8 h-8 rounded-xl bg-[#F2A497] border-[3px] border-[#3E3A39] flex items-center justify-center text-base shadow-[2px_2px_0px_#3E3A39]">🎁</span>
+            同事伴手禮採買清單
+          </h2>
+          <p class="text-xs font-bold text-[#3E3A39]/80 mt-1">
+            獨立小包裝、不沾手、鹹甜皆備，可直接調整購買數量
+          </p>
+        </div>
+
+        <!-- 手繪貢糖與高粱瓶小插圖 -->
+        <div class="shrink-0 w-14 h-14 bg-[#FFFCF6] border-[3px] border-[#3E3A39] rounded-2xl flex items-center justify-center p-1 anim-sway">
+          <svg viewBox="0 0 48 48" class="w-full h-full" fill="none" aria-hidden="true">
+            <!-- 高粱酒瓶 -->
+            <rect x="10" y="18" width="14" height="22" rx="5" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.5"/>
+            <rect x="14" y="10" width="6" height="8" rx="1.5" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5"/>
+            <rect x="13.5" y="7" width="7" height="4" rx="1" fill="#F2A497" stroke="#3E3A39" stroke-width="2"/>
+            <rect x="13" y="24" width="8" height="9" fill="#F6D27A" stroke="#3E3A39" stroke-width="2"/>
+            <!-- 竹葉貢糖 -->
+            <path d="M24 34 Q33 24 42 34 Q33 43 24 34 Z" fill="#B9DAA5" stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round"/>
+            <rect x="29" y="30" width="8" height="7" rx="2" fill="#F6D27A" stroke="#3E3A39" stroke-width="2"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 機場配送省力小撇步框 -->
+      <div class="bg-[#F6D27A] border-[3px] border-[#3E3A39] rounded-2xl p-3 text-xs sm:text-sm font-bold flex items-start gap-2">
+        <span class="text-base shrink-0">💡</span>
+        <span>
+          採買省力撇步：聖祖觀光工廠、高坑門市等大型特產店多提供<strong>「滿額免費配送至金門尚義機場」</strong>，Day 1–2 買好寄機場，Day 3 報到前領取即可！
+        </span>
+      </div>
+
+      <!-- 伴手禮項目卡片 -->
+      <div id="souvenirList" class="space-y-3">
+        <!-- 由 JS 渲染 -->
+      </div>
+
+      <!-- 預算總計結算欄 -->
+      <div class="bg-[#FFFCF6] border-[3px] border-[#3E3A39] rounded-[18px] p-4 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div class="text-xs font-bold text-[#3E3A39]/75">已勾選採買：<span id="souvenirCheckedCount">0</span> / 5 項</div>
+          <div class="text-sm font-bold">伴手禮預估總金額</div>
+        </div>
+        <div class="text-2xl font-bold bg-[#F2A497] border-[3px] border-[#3E3A39] rounded-2xl px-4 py-1.5 shadow-[2px_2px_0px_#3E3A39]">
+          NT$ <span id="souvenirTotalPrice">3,860</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. 古寧頭住宿資訊卡 (Editable Accommodation Card)
+         ========================================================= -->
+    <section id="stay" class="ehon-box bg-[#FFFFFF] p-5 space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-xl font-bold flex items-center gap-2">
+          <span class="w-8 h-8 rounded-xl bg-[#A8D3E6] border-[3px] border-[#3E3A39] flex items-center justify-center text-base shadow-[2px_2px_0px_#3E3A39]">🏡</span>
+          古寧頭住宿基地資訊
+        </h2>
+        <button id="editStayBtn" type="button" onclick="toggleEditStay()"
+          class="ehon-pill bg-[#F6D27A] px-3 py-1 text-xs font-bold cursor-pointer">
+          ✏️ 編輯民宿資料
+        </button>
+      </div>
+
+      <!-- 檢視模式 -->
+      <div id="stayViewMode" class="bg-[#FFFCF6] border-[3px] border-[#3E3A39] rounded-[18px] p-4 space-y-3">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="inline-block bg-[#B9DAA5] border-2 border-[#3E3A39] rounded-full px-2.5 py-0.5 text-xs font-bold mb-1">
+              連住 2 晚（1/1 – 1/3）
+            </span>
+            <h3 id="stayNameDisplay" class="text-lg font-bold">金門縣金寧鄉．古寧頭聚落民宿區</h3>
+          </div>
+        </div>
+
+        <div class="space-y-1.5 text-xs sm:text-sm font-bold">
+          <p class="flex items-start gap-2">
+            <span>📍</span>
+            <span id="stayAddressDisplay">金門縣金寧鄉古寧頭（鄰近北山古洋樓、古寧頭戰史館、慈湖與雙鯉湖）</span>
+          </p>
+          <p class="flex items-center gap-2">
+            <span>📞</span>
+            <a id="stayPhoneLink" href="tel:082324174" class="underline decoration-2 underline-offset-2 text-[#3E3A39]">
+              082-324174（古寧頭遊客服務參考）
+            </a>
+          </p>
+          <p class="flex items-start gap-2">
+            <span>📝</span>
+            <span id="stayNoteDisplay">1/1 早上 07:45 抵達金門後先至民宿寄放行李；1 月東北季風強，早晚溫差大請留意保暖。</span>
+          </p>
+        </div>
+
+        <div class="pt-1 flex flex-wrap gap-2">
+          <a id="stayMapBtn" href="https://www.google.com/maps/search/?api=1&query=金門縣金寧鄉古寧頭" target="_blank" rel="noopener noreferrer"
+            class="ehon-btn bg-[#A8D3E6] px-3.5 py-2 text-xs font-bold inline-flex items-center gap-1.5">
+            <span>🧭</span> 開啟 Google 地圖導航
+          </a>
+          <a id="stayCallBtn" href="tel:082324174"
+            class="ehon-btn bg-[#B9DAA5] px-3.5 py-2 text-xs font-bold inline-flex items-center gap-1.5">
+            <span>📲</span> 撥打民宿電話
+          </a>
+        </div>
+      </div>
+
+      <!-- 編輯模式（自動存入 localStorage） -->
+      <form id="stayEditMode" onsubmit="saveStayInfo(event)" class="hidden bg-[#FFFCF6] border-[3px] border-[#3E3A39] rounded-[18px] p-4 space-y-3">
+        <div>
+          <label class="block text-xs font-bold mb-1" for="stayNameInput">民宿名稱</label>
+          <input id="stayNameInput" type="text" required
+            class="w-full bg-[#FFFFFF] border-[2.5px] border-[#3E3A39] rounded-xl px-3 py-2 text-sm font-bold" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1" for="stayAddressInput">民宿地址 / 位置</label>
+          <input id="stayAddressInput" type="text" required
+            class="w-full bg-[#FFFFFF] border-[2.5px] border-[#3E3A39] rounded-xl px-3 py-2 text-sm font-bold" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1" for="stayPhoneInput">聯絡電話</label>
+          <input id="stayPhoneInput" type="text"
+            class="w-full bg-[#FFFFFF] border-[2.5px] border-[#3E3A39] rounded-xl px-3 py-2 text-sm font-bold" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1" for="stayNoteInput">入住 / 接送 / 早餐備註</label>
+          <textarea id="stayNoteInput" rows="2"
+            class="w-full bg-[#FFFFFF] border-[2.5px] border-[#3E3A39] rounded-xl px-3 py-2 text-sm font-bold"></textarea>
+        </div>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="toggleEditStay()" class="ehon-btn bg-[#FFFFFF] px-3.5 py-1.5 text-xs font-bold cursor-pointer">
+            取消
+          </button>
+          <button type="submit" class="ehon-btn bg-[#B9DAA5] px-4 py-1.5 text-xs font-bold cursor-pointer">
+            💾 儲存住宿資訊
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 頁尾繪本署名 -->
+    <footer class="text-center pt-2 pb-6 space-y-1">
+      <p class="text-xs font-bold text-[#3E3A39]/75">
+        2027 金門三天兩夜・古寧頭慢旅繪本 ｜ 祝旅途平安順風 🌊
+      </p>
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       JavaScript 互動邏輯與行程資料
+       ========================================================= -->
+  <script>
+    // 1. 完整三天兩夜行程資料（對齊 Excel 與攻略細節）
+    const itineraryData = {
+      1: {
+        themeTag: '古寧頭戰史 × 金工酒廠 × 湖下夕陽',
+        summaryTitle: 'Day 1 (1/1 五)：早班抵金快閃古寧頭、鍛造砲彈鋼刀',
+        bannerColor: '#B9DAA5',
+        illustrationSvg: `
+          <svg viewBox="0 0 48 48" class="w-full h-full" fill="none">
+            <!-- 金合利砲彈鋼刀插圖 -->
+            <path d="M8 32 L26 14 L34 22 L18 38 C14 40 10 36 8 32 Z" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round"/>
+            <rect x="28" y="10" width="12" height="6" rx="3" transform="rotate(45 28 10)" fill="#F2A497" stroke="#3E3A39" stroke-width="2.5"/>
+            <circle cx="16" cy="29" r="2" fill="#FFFFFF" stroke="#3E3A39" stroke-width="1.8"/>
+          </svg>
+        `,
+        items: [
+          {
+            time: '06:40',
+            title: '松山機場 (TSA) → 金門 (KNH)',
+            mustVisit: false,
+            transport: { type: 'plane', label: '✈️ 飛機', bg: '#A8D3E6' },
+            hours: '依航空公司班表（約 07:45 抵達）',
+            highlight: '搭乘早班機抵達金門尚義機場，先領取租用機車並前往古寧頭住宿放行李。',
+            cost: '',
+            phone: '',
+            url: 'https://www.kma.gov.tw/',
+            urlLabel: '金門航空站資訊'
+          },
+          {
+            time: '上午 1',
+            title: '古寧頭戰史館',
+            mustVisit: true,
+            transport: { type: 'scooter', label: '🛵 機車 5分', bg: '#F6D27A' },
+            hours: '08:30–17:00',
+            highlight: '必看 M5A1 戰車、1949 古寧頭戰役大型戰畫、沉浸式劇場《印象金戰．1949》（每日 14 場次）。',
+            cost: '免費參觀',
+            phone: '082-313274',
+            url: 'https://kinmen.travel/zh-tw/travel/attraction/533',
+            urlLabel: '金門觀光旅遊網'
+          },
+          {
+            time: '上午 2',
+            title: '北山古洋樓',
+            mustVisit: true,
+            transport: { type: 'scooter', label: '🛵 機車 3分', bg: '#F6D27A' },
+            hours: '戶外全天開放（背包客棧 08:00–22:00）',
+            highlight: '滿牆密集彈痕的戰地洋樓外觀與紅磚細節，近距離感受歷史張力與拍照打卡。',
+            cost: '免費參觀',
+            phone: '082-324174',
+            url: 'https://kinmen.travel/zh-tw/discover/navigation',
+            urlLabel: '金門觀光旅遊網'
+          },
+          {
+            time: '上午 3',
+            title: '北山播音牆 & 北山斷崖',
+            mustVisit: true,
+            transport: { type: 'walk', label: '🚶 步行/短程', bg: '#B9DAA5' },
+            hours: '24 小時開放（定時播音 09:00–16:30 分6時段）',
+            highlight: '48 組揚聲器蜂巢心戰牆（播放鄧麗君《甜蜜蜜》與喊話錄音）、紅色斷崖與海灘軌條砦。',
+            cost: '免費參觀',
+            phone: '082-324174',
+            url: 'https://kinmen.travel/zh-tw/travel/attraction/1394',
+            urlLabel: '北山播音牆官方頁'
+          },
+          {
+            time: '中午～下午 1',
+            title: '金合利鋼刀 觀光工廠（金工體驗）',
+            mustVisit: true,
+            transport: { type: 'scooter', label: '🛵 機車 12分', bg: '#F6D27A' },
+            hours: '09:00–18:00（金工體驗建議預約）',
+            highlight: '小小工匠金工體驗（親手打磨組裝砲彈鋼小刀鑰匙圈）、現場看師傅鍛造砲彈鋼刀。',
+            cost: '預估 $650',
+            phone: '082-323999',
+            url: 'https://maestrowu.com.tw/',
+            urlLabel: '金合利鋼刀官網'
+          },
+          {
+            time: '下午 2',
+            title: '金門酒廠（金寧廠 / 金酒生活館）',
+            mustVisit: false,
+            transport: { type: 'scooter', label: '🛵 機車 5分', bg: '#F6D27A' },
+            hours: '09:00–12:00、13:00–17:00（部分展區至 17:30）',
+            highlight: '品嘗特色高粱咖啡、高粱冰淇淋，參觀製酒文化展示與特色紀念酒款。',
+            cost: '預估 $200',
+            phone: '082-325628',
+            url: 'https://www.kkl.com.tw/',
+            urlLabel: '金門酒廠官網'
+          },
+          {
+            time: '傍晚',
+            title: '湖下海堤',
+            mustVisit: false,
+            transport: { type: 'scooter', label: '🛵 機車 8分', bg: '#F6D27A' },
+            hours: '24 小時開放（建議日落前 30 分鐘抵達）',
+            highlight: '迷彩蚵管哨「海景電影院」絕佳窗框構圖、遠眺金門大橋與金廈海域落日夕陽。',
+            cost: '免費參觀',
+            phone: '082-324174',
+            url: 'https://kinmen.travel/zh-tw/travel?category=16',
+            urlLabel: '金門觀光旅遊網'
+          }
+        ]
+      },
+      2: {
+        themeTag: '坑道 SUP 立槳 × 摩西分海 × 陽翟文創',
+        summaryTitle: 'Day 2 (1/2 六)：海上坑道划槳、建功嶼踏浪與手作風獅爺',
+        bannerColor: '#A8D3E6',
+        illustrationSvg: `
+          <svg viewBox="0 0 48 48" class="w-full h-full" fill="none">
+            <!-- 坑道拱門與 SUP 划槳插圖 -->
+            <path d="M10 38 V22 C10 13, 38 13, 38 22 V38" stroke="#3E3A39" stroke-width="3" fill="#F6D27A"/>
+            <path d="M16 38 V24 C16 18, 32 18, 32 24 V38" stroke="#3E3A39" stroke-width="2.5" fill="#A8D3E6"/>
+            <line x1="15" y1="14" x2="33" y2="34" stroke="#F2A497" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M6 38 Q15 34 24 38 T42 38" stroke="#3E3A39" stroke-width="2.5" fill="none"/>
+          </svg>
+        `,
+        items: [
+          {
+            time: '上午 1',
+            title: '漁村小艇坑道（坑道 SUP 立槳）',
+            mustVisit: true,
+            transport: { type: 'sup', label: '🛶 坑道SUP・機車25分', bg: '#A8D3E6' },
+            hours: '依潮汐與預約場次（務必提前預約）',
+            highlight: '划 SUP 立槳穿梭花崗岩軍事水道，岩壁光影與靜謐水面體驗極具震撼感。',
+            cost: '預估 $1,800',
+            phone: '0936-898866',
+            url: 'https://kinmen.travel/zh-tw/discover/tour/1026',
+            urlLabel: '海之風營地活動頁'
+          },
+          {
+            time: '上午 2',
+            title: '金許園早餐店（金城店）',
+            mustVisit: false,
+            transport: { type: 'scooter', label: '🛵 機車 15分', bg: '#F6D27A' },
+            hours: '06:00–11:00（或至 12:00；元旦連假先確認）',
+            highlight: '必吃爆汁豬肉／牛肉餡餅、大餅捲牛肉、暖胃小米粥（金城鎮光前路21號）。',
+            cost: '預估 $150',
+            phone: '082-311057',
+            url: 'https://kinmen.travel/zh-tw/discover/tour/579',
+            urlLabel: '金門美食介紹'
+          },
+          {
+            time: '中午 1',
+            title: '建功嶼（金門版摩西分海）',
+            mustVisit: true,
+            transport: { type: 'walk', label: '🛵 6分 + 🚶 登島', bg: '#B9DAA5' },
+            hours: '24 小時開放（2027/1/2 乾潮約 13:29，建議 12:30–14:30 登島）',
+            highlight: '退潮走過金門版「摩西分海」石板道，拍巨大「牡蠣人」裝置藝術與鄭成功石像。',
+            cost: '免費登島',
+            phone: '082-324174',
+            url: 'https://kinmen.travel/zh-tw/guide/jiangongyu-islet-tidal',
+            urlLabel: '建功嶼官方潮汐表'
+          },
+          {
+            time: '中午 2',
+            title: '翟山坑道（順遊備選）',
+            mustVisit: true,
+            transport: { type: 'scooter', label: '🛵 機車 10分', bg: '#F6D27A' },
+            hours: '08:30–17:00（每日 6 場定時導覽）',
+            highlight: 'A 字型花崗岩地下戰備水道、水面倒影絕美，冬季室內避風拍照首選。',
+            cost: '免費參觀',
+            phone: '082-313241',
+            url: 'https://kinmen.travel/zh-tw/travel/attraction/1337',
+            urlLabel: '翟山坑道官方頁'
+          },
+          {
+            time: '下午 1',
+            title: '浯作工作室（陽翟老街／浯作藝旅）',
+            mustVisit: true,
+            transport: { type: 'scooter', label: '🛵 機車 25分', bg: '#F6D27A' },
+            hours: '10:00–17:00（採預約制）',
+            highlight: '體驗手繪風獅爺、水泥盆器／花磚、絹印帆布袋等金門文創手作，並逛陽翟老街。',
+            cost: '預估 $500',
+            phone: '0982-488425',
+            url: 'https://joo.tw/000798/',
+            urlLabel: '浯作體驗預約頁'
+          },
+          {
+            time: '下午 2',
+            title: '獅山砲陣地 & 山后民俗文化村',
+            mustVisit: true,
+            transport: { type: 'scooter', label: '🛵 機車 8分', bg: '#F6D27A' },
+            hours: '獅山 08:00–17:30（週六有砲操）；山后 08:30–17:00',
+            highlight: '獅山看震撼榴彈砲操演練（13:50、14:50 場次）；山后拍十八間完整閩南古厝群。',
+            cost: '免費參觀',
+            phone: '082-355697',
+            url: 'https://kinmen.travel/zh-tw/travel/attraction/1339',
+            urlLabel: '獅山砲陣地官方頁'
+          },
+          {
+            time: '晚餐',
+            title: '高坑牛肉食樂苑 / 高坑牛肉店',
+            mustVisit: true,
+            transport: { type: 'scooter', label: '🛵 機車 12分', bg: '#F6D27A' },
+            hours: '11:00–14:30、17:00–20:00（建議提前訂位）',
+            highlight: '大啖金門酒糟全牛料理（紅燒牛腩、高粱嗆蟹、牛雜湯），隔壁門市可順買牛肉乾。',
+            cost: '預估 $600',
+            phone: '082-352549',
+            url: 'https://www.kowkunfood.com/',
+            urlLabel: '高坑牛肉食樂苑官網'
+          }
+        ]
+      },
+      3: {
+        themeTag: '最高風獅爺 × 慈湖賞鳥 × 瓊林地下坑道',
+        summaryTitle: 'Day 3 (1/3 日)：古寧頭早安巡禮、瓊林花磚牆與返台',
+        bannerColor: '#F2A497',
+        illustrationSvg: `
+          <svg viewBox="0 0 48 48" class="w-full h-full" fill="none">
+            <!-- 閩南紅磚花磚牆與風獅爺小徽章 -->
+            <rect x="8" y="10" width="32" height="28" rx="6" fill="#F2A497" stroke="#3E3A39" stroke-width="2.5"/>
+            <rect x="14" y="16" width="8" height="8" rx="1.5" fill="#F6D27A" stroke="#3E3A39" stroke-width="2"/>
+            <rect x="26" y="16" width="8" height="8" rx="1.5" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2"/>
+            <rect x="14" y="26" width="8" height="8" rx="1.5" fill="#B9DAA5" stroke="#3E3A39" stroke-width="2"/>
+            <rect x="26" y="26" width="8" height="8" rx="1.5" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2"/>
+          </svg>
+        `,
+        items: [
+          {
+            time: '上午 1',
+            title: '李光前將軍廟 & 安岐風獅爺',
+            mustVisit: false,
+            transport: { type: 'scooter', label: '🛵 機車 5分', bg: '#F6D27A' },
+            hours: '廟宇 08:00–17:00；風獅爺 24 小時開放',
+            highlight: '參拜古寧頭戰役殉職名將廟宇；合影金門最高大（378 公分）的泥塑安岐風獅爺。',
+            cost: '免費參觀',
+            phone: '082-322050',
+            url: 'https://kinmen.travel/zh-tw/travel/attraction/551',
+            urlLabel: '安岐風獅爺官方頁'
+          },
+          {
+            time: '上午 2',
+            title: '慈湖與慈湖觀景平台',
+            mustVisit: false,
+            transport: { type: 'scooter', label: '🛵 機車 6分', bg: '#F6D27A' },
+            hours: '24 小時開放（雙鯉濕地中心 08:30–17:00）',
+            highlight: '1 月冬季正是賞鸕鶿與越冬候鳥最佳時節，可遠眺金門大橋與廈門海岸線。',
+            cost: '免費參觀',
+            phone: '082-313271',
+            url: 'https://kinmen.travel/zh-tw/discover/navigation',
+            urlLabel: '金門觀光旅遊網'
+          },
+          {
+            time: '上午 3',
+            title: '瓊林聚落 & 瓊林戰鬥坑道',
+            mustVisit: true,
+            transport: { type: 'scooter', label: '🛵 機車 15分', bg: '#F6D27A' },
+            hours: '聚落 09:00–17:00；坑道 08:30–17:00',
+            highlight: '走進貫穿聚落底下的地下戰鬥坑道、拍網紅「紅磚窯燒花磚牆」與蔡氏宗祠。',
+            cost: '清潔費 $10',
+            phone: '082-332164',
+            url: 'https://kinmen.travel/zh-tw/travel/attraction/1345',
+            urlLabel: '瓊林戰鬥坑道官方頁'
+          },
+          {
+            time: '13:20',
+            title: '金門 (KNH) → 松山機場 (TSA)',
+            mustVisit: false,
+            transport: { type: 'plane', label: '✈️ 飛機返台', bg: '#A8D3E6' },
+            hours: '建議 11:50 前抵達機場還車與報到',
+            highlight: '於尚義機場領取配送的伴手禮、逛免稅店最後補貨，滿載回憶搭機返台！',
+            cost: '',
+            phone: '',
+            url: 'https://www.kma.gov.tw/',
+            urlLabel: '金門航空站資訊'
+          }
+        ]
+      }
+    };
+
+    // 2. 預設待辦與預約清單（支援 localStorage 儲存）
+    const defaultTodos = [
+      { id: 't1', text: '預約：漁村小艇坑道 SUP 立槳（海之風料羅灣營地 0936-898866）', done: false, tag: '必約' },
+      { id: 't2', text: '預約：金合利鋼刀「小小工匠金工體驗」（082-323999）', done: false, tag: '必約' },
+      { id: 't3', text: '預約：浯作工作室手繪風獅爺／文創體驗（0982-488425）', done: false, tag: '必約' },
+      { id: 't4', text: '訂位：高坑牛肉食樂苑晚餐（082-352549）', done: false, tag: '訂位' },
+      { id: 't5', text: '預訂金門租機車／汽車與古寧頭民宿接送確認', done: false, tag: '交通' },
+      { id: 't6', text: '確認 2027/1/1 元旦連假店家營業（金許園、戰史館）', done: false, tag: '確認' },
+      { id: 't7', text: '準備一月金門冬季防風外套、圍巾、止滑鞋（建功嶼與坑道用）', done: false, tag: '行李' },
+      { id: 't8', text: '採買辦公室伴手禮並辦理滿額機場配送', done: false, tag: '採買' }
+    ];
+
+    // 3. 預設同事伴手禮清單（支援數量增減與勾選計算）
+    const defaultSouvenirs = [
+      {
+        id: 's1',
+        name: '竹葉貢糖 / 綜合貢糖',
+        brand: '金瑞成貢糖 / 聖祖食品 / 陳金福號',
+        reason: '每顆竹葉獨立包裹，清香不油膩、不沾手，辦公室分食代表性最高。',
+        location: '聖祖觀光工廠（伯玉路二段301號，可機場配送）',
+        price: 160,
+        qty: 5,
+        checked: true
+      },
+      {
+        id: 's2',
+        name: '酒糟牛肉乾 / 隨手包牛肉角',
+        brand: '高坑牛肉乾 / 良金牧場',
+        reason: '迷你獨立隨手包不怕開封受潮，高粱酒香濃郁，不愛甜食同事首選。',
+        location: '高坑門市（金沙鎮高坑38號，Day 2 晚餐順買）',
+        price: 250,
+        qty: 4,
+        checked: true
+      },
+      {
+        id: 's3',
+        name: '蒜味 / 海苔麻花捲（索仔股）',
+        brand: '國賓食品店',
+        reason: '古寧頭 40 年在地老店，酥脆紮實銅板價，買整箱回辦公室發放 CP 值極高。',
+        location: '金寧鄉古寧村83號（082-329246，古寧頭住宿旁）',
+        price: 70,
+        qty: 8,
+        checked: true
+      },
+      {
+        id: 's4',
+        name: '創意一口酥 / 香料蝴蝶酥',
+        brand: '長合餅舖 / Babyface 金門厚禮',
+        reason: '一口大小不掉屑；花椒與十三香蝴蝶酥包裝質感佳，適合送女同事或主管。',
+        location: '長合餅舖（金沙鎮三民路24號）/ 後浦16藝文特區',
+        price: 220,
+        qty: 3,
+        checked: true
+      },
+      {
+        id: 's5',
+        name: '一條根精油滾珠瓶 / 舒緩貼布',
+        brand: '王大夫一條根 / 金太武一條根',
+        reason: '針對長期用電腦肩頸僵硬的上班族最實用，保存期限長又有記憶點。',
+        location: '王大夫一條根（金寧鄉伯玉路二段219號）',
+        price: 180,
+        qty: 4,
+        checked: true
+      }
+    ];
+
+    // 4. 預設住宿資料
+    const defaultStay = {
+      name: '金門縣金寧鄉．古寧頭聚落民宿區',
+      address: '金門縣金寧鄉古寧頭（鄰近北山古洋樓、古寧頭戰史館、慈湖與雙鯉湖）',
+      phone: '082-324174',
+      note: '1/1 早上 07:45 抵達金門後先至民宿寄放行李；1 月東北季風強，早晚溫差大請留意保暖。'
+    };
+
+    // 全域狀態
+    let currentDay = 1;
+    let onlyMustVisit = false;
+    let todos = JSON.parse(localStorage.getItem('kinmen2027_todos')) || defaultTodos;
+    let souvenirs = JSON.parse(localStorage.getItem('kinmen2027_souvenirs')) || defaultSouvenirs;
+    let stayInfo = JSON.parse(localStorage.getItem('kinmen2027_stay')) || defaultStay;
+
+    // =========================================================
+    // 出發倒數計時器 (目標時間：2027/01/01 06:40:00 +08:00)
+    // =========================================================
+    function updateCountdown() {
+      const targetTime = new Date('2027-01-01T06:40:00+08:00').getTime();
+      const now = Date.now();
+      const diff = targetTime - now;
+
+      if (diff <= 0) {
+        document.getElementById('countdownLabel').textContent = '🎉 旅程已經展開！享受金門慢旅時光';
+        document.getElementById('cd-days').textContent = '00';
+        document.getElementById('cd-hours').textContent = '00';
+        document.getElementById('cd-mins').textContent = '00';
+        document.getElementById('cd-secs').textContent = '00';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+    }
+
+    // =========================================================
+    // 每日行程切換與時間軸渲染
+    // =========================================================
+    function selectDay(day) {
+      currentDay = day;
+
+      // 更新分頁按鈕外觀與彈跳動畫
+      [1, 2, 3].forEach((d) => {
+        const btn = document.getElementById(`tab-day${d}`);
+        btn.classList.remove('anim-tab-jump');
+        if (d === day) {
+          btn.setAttribute('aria-selected', 'true');
+          btn.className = 'day-tab py-2.5 px-2 rounded-[14px] text-xs sm:text-sm font-bold border-[2.5px] border-[#3E3A39] bg-[#F6D27A] shadow-[2px_2px_0px_#3E3A39] cursor-pointer anim-tab-jump';
+        } else {
+          btn.setAttribute('aria-selected', 'false');
+          btn.className = 'day-tab py-2.5 px-2 rounded-[14px] text-xs sm:text-sm font-bold border-[2.5px] border-transparent bg-transparent cursor-pointer hover:bg-[#FFFCF6]';
+        }
+      });
+
+      renderTimeline(true);
+    }
+
+    function toggleMustVisitFilter() {
+      onlyMustVisit = !onlyMustVisit;
+      const btn = document.getElementById('mustVisitFilterBtn');
+      btn.setAttribute('aria-pressed', String(onlyMustVisit));
+      if (onlyMustVisit) {
+        btn.classList.remove('bg-[#FFFFFF]');
+        btn.classList.add('bg-[#F2A497]');
+      } else {
+        btn.classList.remove('bg-[#F2A497]');
+        btn.classList.add('bg-[#FFFFFF]');
+      }
+      renderTimeline(true);
+    }
+
+    function renderTimeline(animate = false) {
+      const dayData = itineraryData[currentDay];
+      const banner = document.getElementById('dayBanner');
+      banner.style.backgroundColor = dayData.bannerColor;
+      document.getElementById('dayThemeTag').textContent = dayData.themeTag;
+      document.getElementById('daySummaryTitle').textContent = dayData.summaryTitle;
+      document.getElementById('dayIllustration').innerHTML = dayData.illustrationSvg;
+
+      const filteredItems = onlyMustVisit
+        ? dayData.items.filter((item) => item.mustVisit)
+        : dayData.items;
+
+      const mustCount = dayData.items.filter((i) => i.mustVisit).length;
+      document.getElementById('dayStatsText').textContent =
+        `顯示 ${filteredItems.length} / ${dayData.items.length} 個站點（含 ${mustCount} 個必去亮點）`;
+
+      const container = document.getElementById('timelineContainer');
+      // 保留左側垂直軸線，重新渲染卡片
+      let html = `<div class="absolute left-[11px] sm:left-[13px] top-3 bottom-3 w-[3px] bg-[#3E3A39] rounded-full" aria-hidden="true"></div>`;
+
+      filteredItems.forEach((item, idx) => {
+        const dotBg = item.mustVisit ? '#F2A497' : '#F6D27A';
+        const animClass = animate ? 'anim-pop' : '';
+        const delayStyle = animate ? `animation-delay: ${idx * 0.04}s;` : '';
+
+        html += `
+          <article class="relative ${animClass}" style="${delayStyle}">
+            <!-- 時間軸節點圓點 -->
+            <span class="absolute -left-[22px] sm:-left-[24px] top-4 w-5 h-5 rounded-full border-[3px] border-[#3E3A39]"
+                  style="background-color: ${dotBg};" aria-hidden="true"></span>
+
+            <div class="ehon-box bg-[#FFFFFF] p-4 space-y-2.5">
+              <!-- 頂部列：時間 + 交通標籤 + 必去印章 -->
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="bg-[#FFFCF6] border-[2.5px] border-[#3E3A39] rounded-xl px-2.5 py-0.5 text-xs sm:text-sm font-bold">
+                    ⏰ ${item.time}
+                  </span>
+                  <span class="border-[2.5px] border-[#3E3A39] rounded-full px-2.5 py-0.5 text-xs font-bold"
+                        style="background-color: ${item.transport.bg};">
+                    ${item.transport.label}
+                  </span>
+                </div>
+
+                ${item.mustVisit ? `
+                  <span class="bg-[#F2A497] border-[2.5px] border-[#3E3A39] rounded-lg px-2.5 py-0.5 text-xs font-bold shadow-[2px_2px_0px_#3E3A39] -rotate-2">
+                    ★ 必去
+                  </span>
+                ` : ''}
+              </div>
+
+              <!-- 景點標題 -->
+              <h4 class="text-base sm:text-lg font-bold leading-snug text-[#3E3A39]">
+                ${item.title}
+              </h4>
+
+              <!-- 營業時間與費用標籤 -->
+              <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-[#3E3A39]/85">
+                <span class="bg-[#FFFCF6] border-2 border-[#3E3A39] rounded-lg px-2 py-0.5">
+                  🕒 ${item.hours}
+                </span>
+                ${item.cost ? `
+                  <span class="bg-[#B9DAA5] border-2 border-[#3E3A39] rounded-lg px-2 py-0.5">
+                    💰 ${item.cost}
+                  </span>
+                ` : ''}
+              </div>
+
+              <!-- 最推薦亮點 -->
+              <p class="text-xs sm:text-sm font-bold leading-relaxed bg-[#FFFCF6] border-2 border-[#3E3A39]/25 rounded-xl p-2.5">
+                ${item.highlight}
+              </p>
+
+              <!-- 底部操作列：可點擊電話與官方網址 -->
+              <div class="pt-0.5 flex flex-wrap items-center gap-2">
+                ${item.phone ? `
+                  <a href="tel:${item.phone.replace(/[^0-9]/g, '')}"
+                     class="ehon-pill bg-[#B9DAA5] px-3 py-1 text-xs font-bold inline-flex items-center gap-1 hover:bg-[#F6D27A]">
+                    <span>📞</span> ${item.phone}
+                  </a>
+                ` : ''}
+                ${item.url ? `
+                  <a href="${item.url}" target="_blank" rel="noopener noreferrer"
+                     class="ehon-pill bg-[#A8D3E6] px-3 py-1 text-xs font-bold inline-flex items-center gap-1 hover:bg-[#F6D27A]">
+                    <span>🔗</span> ${item.urlLabel || '查看資訊'}
+                  </a>
+                ` : ''}
+              </div>
+            </div>
+          </article>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    // =========================================================
+    // 待辦清單邏輯 (localStorage 持久化)
+    // =========================================================
+    function saveTodos() {
+      localStorage.setItem('kinmen2027_todos', JSON.stringify(todos));
+    }
+
+    function toggleTodo(id) {
+      todos = todos.map((t) => (t.id === id ? { ...t, done: !t.done } : t));
+      saveTodos();
+      renderTodos();
+    }
+
+    function addCustomTodo(e) {
+      e.preventDefault();
+      const input = document.getElementById('newTodoInput');
+      const text = input.value.trim();
+      if (!text) return;
+      todos.unshift({
+        id: 't_' + Date.now(),
+        text,
+        done: false,
+        tag: '自訂'
+      });
+      input.value = '';
+      saveTodos();
+      renderTodos();
+    }
+
+    function deleteTodo(id) {
+      todos = todos.filter((t) => t.id !== id);
+      saveTodos();
+      renderTodos();
+    }
+
+    function renderTodos() {
+      const listEl = document.getElementById('todoList');
+      const doneCount = todos.filter((t) => t.done).length;
+      const total = todos.length;
+      const pct = total === 0 ? 0 : Math.round((doneCount / total) * 100);
+
+      document.getElementById('todoProgressBadge').textContent = `${doneCount} / ${total} 完成`;
+      document.getElementById('todoProgressBar').style.width = `${pct}%`;
+
+      listEl.innerHTML = todos.map((item) => {
+        const tagColors = {
+          '必約': '#F2A497',
+          '訂位': '#F6D27A',
+          '交通': '#A8D3E6',
+          '確認': '#F6D27A',
+          '行李': '#B9DAA5',
+          '採買': '#F2A497',
+          '自訂': '#A8D3E6'
+        };
+        const badgeBg = tagColors[item.tag] || '#F6D27A';
+
+        return `
+          <li class="flex items-center justify-between gap-2.5 p-3 rounded-2xl border-[2.5px] border-[#3E3A39] transition-colors ${item.done ? 'bg-[#B9DAA5]/35' : 'bg-[#FFFCF6]'}">
+            <label class="flex items-start gap-3 cursor-pointer flex-1 select-none">
+              <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleTodo('${item.id}')"
+                class="sr-only" />
+              <!-- 手繪感自訂打勾方框 -->
+              <span class="mt-0.5 w-6 h-6 shrink-0 rounded-lg border-[2.5px] border-[#3E3A39] flex items-center justify-center font-bold text-sm ${item.done ? 'bg-[#B9DAA5]' : 'bg-[#FFFFFF]'}">
+                ${item.done ? '✔' : ''}
+              </span>
+              <span class="text-xs sm:text-sm font-bold leading-snug ${item.done ? 'line-through opacity-60' : ''}">
+                <span class="inline-block border-2 border-[#3E3A39] rounded-md px-1.5 py-0 text-[11px] mr-1 align-middle" style="background-color: ${badgeBg};">${item.tag}</span>
+                ${item.text}
+              </span>
+            </label>
+            ${item.id.startsWith('t_') ? `
+              <button type="button" onclick="deleteTodo('${item.id}')" aria-label="刪除此項目"
+                class="text-xs font-bold px-2 py-1 rounded-lg border-2 border-[#3E3A39] bg-[#FFFFFF] hover:bg-[#F2A497] cursor-pointer">
+                ✕
+              </button>
+            ` : ''}
+          </li>
+        `;
+      }).join('');
+    }
+
+    // =========================================================
+    // 伴手禮計算機邏輯 (localStorage 持久化)
+    // =========================================================
+    function saveSouvenirs() {
+      localStorage.setItem('kinmen2027_souvenirs', JSON.stringify(souvenirs));
+    }
+
+    function toggleSouvenir(id) {
+      souvenirs = souvenirs.map((s) => (s.id === id ? { ...s, checked: !s.checked } : s));
+      saveSouvenirs();
+      renderSouvenirs();
+    }
+
+    function updateSouvenirQty(id, delta) {
+      souvenirs = souvenirs.map((s) => {
+        if (s.id === id) {
+          const nextQty = Math.max(1, s.qty + delta);
+          return { ...s, qty: nextQty };
+        }
+        return s;
+      });
+      saveSouvenirs();
+      renderSouvenirs();
+    }
+
+    function renderSouvenirs() {
+      const container = document.getElementById('souvenirList');
+      let totalPrice = 0;
+      let checkedCount = 0;
+
+      container.innerHTML = souvenirs.map((item) => {
+        const subtotal = item.price * item.qty;
+        if (item.checked) {
+          totalPrice += subtotal;
+          checkedCount += 1;
+        }
+
+        return `
+          <div class="border-[2.5px] border-[#3E3A39] rounded-[18px] p-3.5 transition-colors ${item.checked ? 'bg-[#FFFCF6]' : 'bg-[#FFFFFF] opacity-65'}">
+            <div class="flex items-start justify-between gap-2">
+              <label class="flex items-start gap-2.5 cursor-pointer flex-1 select-none">
+                <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="toggleSouvenir('${item.id}')" class="sr-only" />
+                <span class="mt-0.5 w-6 h-6 shrink-0 rounded-lg border-[2.5px] border-[#3E3A39] flex items-center justify-center font-bold text-sm ${item.checked ? 'bg-[#F2A497]' : 'bg-[#FFFFFF]'}">
+                  ${item.checked ? '✔' : ''}
+                </span>
+                <div>
+                  <div class="text-sm sm:text-base font-bold">${item.name}</div>
+                  <div class="text-xs font-bold text-[#3E3A39]/75">推薦品牌：${item.brand}</div>
+                </div>
+              </label>
+
+              <span class="shrink-0 bg-[#F6D27A] border-2 border-[#3E3A39] rounded-xl px-2.5 py-0.5 text-xs font-bold">
+                $${item.price} / 份
+              </span>
+            </div>
+
+            <p class="text-xs font-bold mt-2 leading-relaxed text-[#3E3A39]/90">
+              ✨ ${item.reason}
+            </p>
+            <p class="text-[11px] font-bold mt-1 text-[#3E3A39]/75">
+              📍 ${item.location}
+            </p>
+
+            <!-- 數量調整與小計 -->
+            <div class="mt-3 pt-2.5 border-t-2 border-dashed border-[#3E3A39]/30 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="updateSouvenirQty('${item.id}', -1)" aria-label="減少數量"
+                  class="w-7 h-7 rounded-lg bg-[#FFFFFF] border-2 border-[#3E3A39] font-bold text-sm flex items-center justify-center shadow-[1.5px_1.5px_0px_#3E3A39] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none cursor-pointer">
+                  －
+                </button>
+                <span class="w-7 text-center text-sm font-bold">${item.qty}</span>
+                <button type="button" onclick="updateSouvenirQty('${item.id}', 1)" aria-label="增加數量"
+                  class="w-7 h-7 rounded-lg bg-[#B9DAA5] border-2 border-[#3E3A39] font-bold text-sm flex items-center justify-center shadow-[1.5px_1.5px_0px_#3E3A39] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none cursor-pointer">
+                  ＋
+                </button>
+              </div>
+              <div class="text-xs sm:text-sm font-bold">
+                小計：<span class="text-base">NT$ ${subtotal.toLocaleString()}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('souvenirCheckedCount').textContent = checkedCount;
+      document.getElementById('souvenirTotalPrice').textContent = totalPrice.toLocaleString();
+    }
+
+    // =========================================================
+    // 住宿資訊檢視與編輯 (localStorage 持久化)
+    // =========================================================
+    function renderStayInfo() {
+      document.getElementById('stayNameDisplay').textContent = stayInfo.name;
+      document.getElementById('stayAddressDisplay').textContent = stayInfo.address;
+      document.getElementById('stayNoteDisplay').textContent = stayInfo.note;
+
+      const cleanPhone = stayInfo.phone.replace(/[^0-9]/g, '');
+      const phoneLink = document.getElementById('stayPhoneLink');
+      phoneLink.textContent = stayInfo.phone || '尚未填寫電話';
+      phoneLink.href = cleanPhone ? `tel:${cleanPhone}` : '#stay';
+
+      document.getElementById('stayCallBtn').href = cleanPhone ? `tel:${cleanPhone}` : '#stay';
+      document.getElementById('stayMapBtn').href =
+        `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(stayInfo.address)}`;
+    }
+
+    function toggleEditStay() {
+      const viewEl = document.getElementById('stayViewMode');
+      const editEl = document.getElementById('stayEditMode');
+      const isEditing = !editEl.classList.contains('hidden');
+
+      if (isEditing) {
+        editEl.classList.add('hidden');
+        viewEl.classList.remove('hidden');
+      } else {
+        document.getElementById('stayNameInput').value = stayInfo.name;
+        document.getElementById('stayAddressInput').value = stayInfo.address;
+        document.getElementById('stayPhoneInput').value = stayInfo.phone;
+        document.getElementById('stayNoteInput').value = stayInfo.note;
+        viewEl.classList.add('hidden');
+        editEl.classList.remove('hidden');
+      }
+    }
+
+    function saveStayInfo(e) {
+      e.preventDefault();
+      stayInfo = {
+        name: document.getElementById('stayNameInput').value.trim(),
+        address: document.getElementById('stayAddressInput').value.trim(),
+        phone: document.getElementById('stayPhoneInput').value.trim(),
+        note: document.getElementById('stayNoteInput').value.trim()
+      };
+      localStorage.setItem('kinmen2027_stay', JSON.stringify(stayInfo));
+      renderStayInfo();
+      toggleEditStay();
+    }
+
+    // =========================================================
+    // 減少動態效果手動切換（同步系統 prefers-reduced-motion）
+    // =========================================================
+    function toggleReduceMotion() {
+      const isReduced = document.body.classList.toggle('reduce-motion');
+      const btn = document.getElementById('motionToggleBtn');
+      btn.setAttribute('aria-pressed', String(isReduced));
+      btn.textContent = isReduced ? '⏸️' : '✨';
+      btn.style.backgroundColor = isReduced ? '#F2A497' : '#FFFFFF';
+    }
+
+    // 初始化所有模組
+    window.addEventListener('DOMContentLoaded', () => {
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+      renderTimeline(false);
+      renderTodos();
+      renderSouvenirs();
+      renderStayInfo();
+
+      // 若作業系統已開啟「減少動態效果」，同步更新按鈕狀態
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.body.classList.add('reduce-motion');
+        const btn = document.getElementById('motionToggleBtn');
+        btn.setAttribute('aria-pressed', 'true');
+        btn.textContent = '⏸️';
+        btn.style.backgroundColor = '#F2A497';
+      }
+    });
+  </script>
+</body>
+</html>
